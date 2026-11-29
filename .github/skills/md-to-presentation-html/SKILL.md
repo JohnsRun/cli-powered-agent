@@ -1,6 +1,6 @@
 ---
 name: md-to-presentation-html
-description: Convert a Markdown document into a self-contained, full-screen executive-purple presentation HTML deck with Space and arrow-key navigation, aligning with the reference template. Use when the user provides a .md file or asks to generate a presentation HTML from Markdown.
+description: Convert a Markdown document into a self-contained, full-screen executive-purple presentation HTML deck with Space, arrow-key, and click navigation, aligning with the reference template. Use when the user provides a .md file or asks to generate a presentation HTML from Markdown.
 ---
 
 # Markdown to Presentation HTML Skill
@@ -12,7 +12,7 @@ Convert any user-provided Markdown (`.md`) document into a single-file, 100% off
 Before generating a new presentation HTML, read:
 - `references/Sharing_Session_Slides.html` (inside this skill directory)
 
-Reuse its CSS design tokens, typography scale, SVG styling conventions, and keyboard navigation script so every generated deck is visually and interactively consistent.
+Reuse its CSS design tokens, typography scale, SVG styling conventions, and navigation script so every generated deck is visually and interactively consistent.
 
 ## Design & Layout Rules (Mandatory)
 
@@ -58,6 +58,10 @@ Reuse its CSS design tokens, typography scale, SVG styling conventions, and keyb
   - Next: `Space`, `ArrowRight`, `ArrowDown`, `PageDown`
   - Previous: `ArrowLeft`, `ArrowUp`, `PageUp`, `Shift + Space`
   - Jump: `Home` (slide 1), `End` (last slide)
+- **Mouse / Click Controls**:
+  - Left half of viewport (`event.clientX < window.innerWidth / 2`): Previous slide
+  - Right half of viewport (`event.clientX >= window.innerWidth / 2`): Next slide
+  - Ignore non-primary mouse buttons (`event.button !== 0`), clicks inside interactive elements (`a, button, input, textarea, select, summary, [role="button"]`), and active text selections (`window.getSelection().toString().length > 0`).
 - **Minimal Chrome**: Include only the `4px` bottom purple progress bar and URL hash sync (`#1`..`#N`). Do NOT render a floating prev/next navigation bar.
 
 ## Workflow
@@ -66,4 +70,4 @@ Reuse its CSS design tokens, typography scale, SVG styling conventions, and keyb
 2. Read `references/Sharing_Session_Slides.html` to align with the exact CSS variables, classes, and JS navigation logic.
 3. Map Markdown sections into balanced slides (splitting dense sections/experiments across slides so no slide overflows `100vh`).
 4. Generate the self-contained `.html` file in the workspace.
-5. Verify in a browser (if browser tools are available): check that titles align across slides, no content overflows or overlaps, and `Space`/arrow-key navigation works.
+5. Verify in a browser (if browser tools are available): check that titles align across slides, no content overflows or overlaps, and `Space`/arrow-key and left/right-half click navigation work.
