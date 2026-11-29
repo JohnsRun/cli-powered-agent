@@ -1,0 +1,9 @@
+/ref
+/data/templates/
+/output/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+00Archive
+tests
+*/Archive
