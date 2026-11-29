@@ -591,6 +591,58 @@
       background: linear-gradient(90deg, var(--acn-purple-deep) 0%, var(--acn-purple) 100%);
       transition: width 0.25s ease;
     }
+
+    .slide-controls {
+      position: fixed;
+      right: clamp(16px, 3vw, 32px);
+      bottom: 20px;
+      z-index: 102;
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid rgba(228, 225, 235, 0.72);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.58);
+      box-shadow: 0 2px 12px rgba(43, 0, 71, 0.08);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      backdrop-filter: blur(16px) saturate(180%);
+    }
+
+    .slide-control {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--acn-purple-dark);
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .slide-control:hover:not(:disabled) {
+      background: rgba(161, 0, 255, 0.1);
+    }
+
+    .slide-control:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    .slide-control:focus-visible {
+      outline: 2px solid var(--acn-purple);
+      outline-offset: 2px;
+    }
+
+    .slide-control:disabled {
+      cursor: default;
+      opacity: 0.34;
+    }
+
+    .slide-control svg {
+      width: 20px;
+      height: 20px;
+    }
   </style>
 </head>
 <body>
@@ -1082,11 +1134,26 @@
     <div class="progress-fill" id="progress-fill"></div>
   </div>
 
+  <nav class="slide-controls" aria-label="幻灯片导航">
+    <button class="slide-control" id="prev-slide" type="button" aria-label="上一页" title="上一页">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button class="slide-control" id="next-slide" type="button" aria-label="下一页" title="下一页">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </nav>
+
   <script>
     (function () {
       const slides = Array.from(document.querySelectorAll('.slide'));
       const total = slides.length;
       const progressEl = document.getElementById('progress-fill');
+      const prevButton = document.getElementById('prev-slide');
+      const nextButton = document.getElementById('next-slide');
 
       let currentIndex = 0;
 
@@ -1105,6 +1172,8 @@
           slide.classList.toggle('active', idx === currentIndex);
         });
         progressEl.style.width = `${((currentIndex + 1) / total) * 100}%`;
+        prevButton.disabled = currentIndex === 0;
+        nextButton.disabled = currentIndex === total - 1;
         window.history.replaceState(null, '', `#${currentIndex + 1}`);
       }
 
@@ -1119,6 +1188,9 @@
           renderSlide(currentIndex - 1);
         }
       }
+
+      prevButton.addEventListener('click', prevSlide);
+      nextButton.addEventListener('click', nextSlide);
 
       document.addEventListener('keydown', (event) => {
         const tag = event.target && event.target.tagName;
