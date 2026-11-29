@@ -1008,8 +1008,8 @@
       <div class="slide-body">
         <div class="card tint-purple" style="gap: 18px;">
           <span class="card-badge badge-purple">实验 1 · 安全边界</span>
-          <h3>设定 Copilot 工作区指引</h3>
-          <div class="story-quote">“担心 AI 误读旧归档、改乱代码甚至误删文件——先立好规矩，再放心把工作区交给它。”</div>
+          <h3>用户故事</h3>
+          <div class="story-quote">“我担心 AI 误读旧归档、改乱代码甚至误删文件——先立好规矩，再放心把工作区交给它。”</div>
           <div class="lab-meta" style="text-align: left;">
             <p><strong>输入指令：</strong><code>experiment1/设定copilot指引.md</code>（通过 <code>/init</code> 配置工作区指引）</p>
             <p><strong>输出文件：</strong><code>.github/copilot-instructions.md</code></p>
@@ -1025,16 +1025,15 @@
         <span class="c-blue"></span><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span>
       </div>
       <div class="slide-kicker"><span class="dot"></span> 06 · 课堂实验（2 / 3）</div>
-      <h2 class="slide-title">动手实践：项目工时规则校验</h2>
+      <h2 class="slide-title">动手实践：项目数据自动核查</h2>
       <div class="slide-body">
         <div class="card tint-green" style="gap: 18px;">
-          <span class="card-badge badge-green">实验 2 · User Story</span>
-          <h3>项目工时自动检查</h3>
-          <div class="story-quote">“每个月核对项目工时和请假工时时，都要检查团队名称、人员项目分配和工时总数；记录分散在不同工作表中，手工汇总容易遗漏。希望让 Agent 调用 Python 脚本检查工时表，逐条列出人员、违反的规则和具体原因，并提示无法判断的数据，把时间用在核实异常和跟进处理。”</div>
+          <span class="card-badge badge-green">实验 2 · 数据质量检验</span>
+          <h3>用户故事</h3>
+          <div class="story-quote">“我每个月核对项目工时和请假工时时，都要检查各项数据。手工整理繁琐且容易遗漏。我希望AI能帮我找出异常和具体原因，并提示无法判断的数据，把时间用在核实异常和跟进处理。”</div>
           <div class="lab-meta" style="text-align: left;">
             <p><strong>输入文件：</strong><code>experiment2/项目工时统计-2026年11月.xlsx</code></p>
-            <p><strong>验收标准：</strong><code>experiment2/02验收标准.md</code></p>
-            <p><strong>输出内容：</strong>逐条列出异常数据（姓名、工号）、违反规则、具体原因及位置/计算过程，并单独提示缺失或无效等数据质量问题。</p>
+            <p><strong>输出内容：</strong>逐条列出异常数据（姓名、工号）、异常的具体原因及位置/计算过程，并单独提示缺失或无效等数据质量问题。</p>
           </div>
         </div>
       </div>
@@ -1046,16 +1045,15 @@
         <span class="c-blue"></span><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span>
       </div>
       <div class="slide-kicker"><span class="dot"></span> 06 · 课堂实验（3 / 3）</div>
-      <h2 class="slide-title">动手实践：Excel 工作簿自动比对</h2>
+      <h2 class="slide-title">动手实践：查找Excel表的变动记录</h2>
       <div class="slide-body">
         <div class="card tint-yellow" style="gap: 18px;">
-          <span class="card-badge badge-yellow">实验 3 · User Story</span>
-          <h3>Excel 工作簿自动比对</h3>
-          <div class="story-quote">“每周五发布评审前都要核对两份部署 Excel，记录分散在多个工作表中且顺序可能变化，手工逐行比较费时、直接让 AI 读又易有纰漏。所以我让 Agent 理解任务、选定文件并调用 Python 脚本，按 Change ID 跨表匹配找出新增、删除和修改，标明具体单元格并生成红绿高亮的 Excel 报告，把时间用在评审变更。”</div>
+          <span class="card-badge badge-yellow">实验 3 · 数据比对</span>
+          <h3>用户故事</h3>
+          <div class="story-quote">“我每周五发布评审前都要核对两份部署 Excel，记录分散在多个工作表中且顺序可能变化，手工逐行比较费时、直接让 AI 读又易有纰漏。所以我需要AI按 Change ID 跨表匹配找出差异，把时间用在评审变更。”</div>
           <div class="lab-meta" style="text-align: left;">
             <p><strong>输入文件：</strong><code>experiment3/deployment_snapshot_20261120.xlsx</code>、<code>experiment3/deployment_snapshot_20261125.xlsx</code></p>
-            <p><strong>验收标准：</strong><code>experiment3/03验收标准.md</code></p>
-            <p><strong>输出内容：</strong>生成含差异摘要与逐项明细的 Excel 报告，识别新增、删除、字段修改及跨表移动，标明工作表、单元格位置与前后值，并对增删改做红绿高亮。</p>
+            <p><strong>输出内容：</strong>生成含差异摘要与逐项明细的 Excel 报告。</p>
           </div>
         </div>
       </div>
