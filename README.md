@@ -1,6 +1,6 @@
 
 
-### 分享邀请｜Agent 实操：用命令行（CLI）为 Agent 注入确定性与复用性
+### Agent 实操：用命令行（CLI）为 Agent 注入确定性与复用性 【[PPT链接](https://johnsrun.github.io/cli-powered-agent/#1)】
 
 日常工作中，重复繁琐的步骤总让人精力耗尽，于是我们想把这些活交给 AI Agent。
 
